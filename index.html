@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#15803d" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <title>Shree Bappa Agro - Billing &amp; Tracking</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-deep: #064e3b;
+      --primary-light: #dcfce7;
+      --primary-soft: #f0fdf4;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e6;
+      --bg: #f3f7f3;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 2px 10px rgba(6, 78, 59, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #e6efe6;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 30px rgba(6, 78, 59, 0.12);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #065f46, #15803d);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: #d1fae5;
+      font-weight: 500;
+    }
+
+    .status-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ecfccb;
+      flex-shrink: 0;
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 14px 14px 96px;
+    }
+
+    .tab-section {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-section.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid #d9ebd9;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eef5ee;
+      padding-bottom: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .date-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #bbf7d0;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .input-unit {
+      position: relative;
+    }
+
+    .input-unit input {
+      padding-right: 40px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .input-unit span {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Calculator Box */
+    .calc-box {
+      background: linear-gradient(135deg, #064e3b, #166534);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .calc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a7f3d0;
+    }
+
+    .calc-rate {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ecfccb;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .calc-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .calc-label {
+      margin: 0;
+      font-size: 11px;
+      color: #d1fae5;
+    }
+
+    .calc-time {
+      margin: 2px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .calc-total {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      color: #d9f99d;
+      line-height: 1;
+      text-align: right;
+    }
+
+    /* Payment Pills */
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 10px 6px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.25);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid #bbf7d0;
+    }
+
+    .btn-sky {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-sky-soft {
+      background: var(--accent-soft);
+      color: #0369a1;
+      border: 1.5px solid #bae6fd;
+    }
+
+    .btn-muted {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid #fecdd3;
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 11px;
+      border-radius: 10px;
+      width: auto;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* UPI QR Panel */
+    .upi-panel {
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 16px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .upi-panel.show {
+      display: flex;
+    }
+
+    .upi-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      border: 1px solid #e0f2fe;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #upi-qr-canvas {
+      width: 170px;
+      height: 170px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .upi-note {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    .helper-text {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* History Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #d9ebd9;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      margin: 3px 0 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-deep);
+    }
+
+    .stat-value.pending {
+      color: var(--warning);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* History Entry Card */
+    .entry-card {
+      background: #ffffff;
+      border: 1px solid #d9ebd9;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .entry-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-deep);
+    }
+
+    .entry-meta {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-cash {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #86efac;
+    }
+
+    .badge-upi {
+      background: var(--accent-soft);
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    .badge-pending {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: #fcd34d;
+    }
+
+    .entry-body {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .entry-work {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .entry-calc {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .entry-amount {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Settings List Items */
+    .rate-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+
+    .rate-row .rate-name {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .rate-row input {
+      width: 90px;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .add-work-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-work-row input[type="number"] {
+      width: 82px;
+      text-align: center;
+    }
+
+    .perm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+
+    .perm-info h4 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .perm-info p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .perm-badge {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .perm-on {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .perm-off {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid #d9ebd9;
+      padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      z-index: 30;
+      box-shadow: 0 -4px 18px rgba(6, 78, 59, 0.08);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 320px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-card h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal-card p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    code {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d9f99d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="header-business-name">Shree Bappa Agro</h1>
+          <p>Farm Services Billing &amp; Tracking</p>
+        </div>
+      </div>
+      <span class="status-badge">Offline Ready</span>
+    </header>
+
+    <!-- Main Area -->
+    <main>
+      <!-- ==================== HOME TAB ==================== -->
+      <section id="tab-home" class="tab-section active">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">New Billing Entry</h2>
+            <span id="today-date" class="date-pill"></span>
+          </div>
+
+          <div class="field">
+            <label for="customer-name">Customer Name *</label>
+            <input id="customer-name" type="text" placeholder="Enter customer name" />
+          </div>
+
+          <div class="field">
+            <label for="customer-mobile">Mobile Number (10 digits) *</label>
+            <input id="customer-mobile" type="tel" maxlength="10" inputmode="numeric" placeholder="e.g. 9876543210" />
+          </div>
+
+          <div class="field">
+            <label for="work-type">Work Type *</label>
+            <select id="work-type"></select>
+          </div>
+
+          <div class="field">
+            <label>Manual Time Entry *</label>
+            <div class="field-row">
+              <div class="input-unit">
+                <input id="work-hours" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0" />
+                <span>hrs</span>
+              </div>
+              <div class="input-unit">
+                <input id="work-minutes" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="0" />
+                <span>min</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Automatic Calculator -->
+          <div class="calc-box">
+            <div class="calc-top">
+              <span>Automatic Calculator</span>
+              <span id="calc-rate" class="calc-rate">₹0 / hr</span>
+            </div>
+            <div class="calc-bottom">
+              <div>
+                <p class="calc-label">Time × Rate</p>
+                <p id="calc-time" class="calc-time">0h 0m (0.00 hrs)</p>
+              </div>
+              <div>
+                <p class="calc-label" style="text-align:right;">Total Amount</p>
+                <p id="calc-total" class="calc-total">₹0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Options -->
+          <div class="field">
+            <label>Payment Option</label>
+            <div class="pill-grid">
+              <button type="button" class="pill-btn active" data-payment="Cash">Cash</button>
+              <button type="button" class="pill-btn" data-payment="UPI">UPI</button>
+              <button type="button" class="pill-btn" data-payment="Pending">Pending</button>
+            </div>
+            <button type="button" id="toggle-qr-btn" class="btn btn-sky-soft" style="margin-top:6px; padding:9px;">
+              Show Dynamic UPI QR Code
+            </button>
+          </div>
+
+          <!-- Dynamic UPI QR Panel -->
+          <div id="upi-panel" class="upi-panel">
+            <div class="upi-panel-head">
+              <span>Dynamic UPI Payment</span>
+              <span id="upi-panel-amount">₹0</span>
+            </div>
+            <div class="qr-box">
+              <canvas id="upi-qr-canvas" width="170" height="170"></canvas>
+              <p id="upi-qr-note" class="upi-note"></p>
+            </div>
+            <a id="pay-upi-link" href="#" class="btn btn-sky">Pay via UPI App (PhonePe / GPay / Paytm)</a>
+            <p class="helper-text" style="text-align:center;">
+              Offline QR preview generated from your saved UPI ID &amp; exact amount. Verify payment receipt on your phone before saving as Paid.
+            </p>
+          </div>
+
+          <!-- Save & SMS Buttons -->
+          <button type="button" id="save-send-btn" class="btn btn-primary">Save &amp; Send SMS</button>
+          <div class="btn-grid-2">
+            <button type="button" id="save-only-btn" class="btn btn-soft">Save Only</button>
+            <button type="button" id="clear-btn" class="btn btn-muted">Clear Form</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HISTORY TAB ==================== -->
+      <section id="tab-history" class="tab-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-label">Total Billed</p>
+            <p id="stat-total" class="stat-value">₹0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Paid</p>
+            <p id="stat-paid" class="stat-value">₹0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Pending</p>
+            <p id="stat-pending" class="stat-value pending">₹0</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <input id="history-search" type="text" placeholder="Search by name, mobile, or work type..." />
+          </div>
+          <div class="filter-row" id="history-filters">
+            <button type="button" class="chip active" data-filter="All">All</button>
+            <button type="button" class="chip" data-filter="Cash">Cash</button>
+            <button type="button" class="chip" data-filter="UPI">UPI</button>
+            <button type="button" class="chip" data-filter="Pending">Pending</button>
+          </div>
+        </div>
+
+        <div id="history-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <!-- ==================== SETTINGS TAB ==================== -->
+      <section id="tab-settings" class="tab-section">
+        <!-- Business & UPI Settings -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Business &amp; UPI Payment Settings</h2>
+          </div>
+          <div class="field">
+            <label for="setting-business-name">Business Name</label>
+            <input id="setting-business-name" type="text" placeholder="Shree Bappa Agro" />
+          </div>
+          <div class="field">
+            <label for="setting-upi-id">UPI ID (PhonePe / GPay / Paytm)</label>
+            <input id="setting-upi-id" type="text" placeholder="shreebappaagro@ybl" />
+          </div>
+          <div class="field">
+            <label for="setting-payee-name">Payee Name</label>
+            <input id="setting-payee-name" type="text" placeholder="Shree Bappa Agro" />
+          </div>
+          <button type="button" id="save-business-btn" class="btn btn-primary">Save Business &amp; UPI Settings</button>
+        </div>
+
+        <!-- Work Rates Manager -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Work Rates Manager (₹ / hr)</h2>
+          </div>
+          <div id="rates-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div class="add-work-row">
+            <input id="new-work-name" type="text" placeholder="New work type" />
+            <input id="new-work-rate" type="number" min="0" inputmode="numeric" placeholder="₹/hr" />
+            <button type="button" id="add-work-btn" class="btn btn-soft btn-sm">+ Add</button>
+          </div>
+          <button type="button" id="save-rates-btn" class="btn btn-primary">Save Hourly Rates</button>
+        </div>
+
+        <!-- SMS Receipt Template -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">SMS Receipt Template</h2>
+          </div>
+          <p class="helper-text">
+            Placeholders:
+            <code>{name}</code> <code>{workType}</code> <code>{time}</code>
+            <code>{total}</code> <code>{payment}</code> <code>{upiId}</code> <code>{date}</code>
+          </p>
+          <textarea id="sms-template" rows="5"></textarea>
+          <button type="button" id="save-template-btn" class="btn btn-primary">Save SMS Template</button>
+        </div>
+
+        <!-- App Permissions -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">App Permissions</h2>
+          </div>
+          <p class="helper-text">Control local app permissions and live status badges.</p>
+          <div id="permissions-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- Reset Defaults -->
+        <div class="card" style="border-color:#fecdd3;">
+          <h2 class="card-title" style="color:#be123c;">Reset Configuration</h2>
+          <p class="helper-text">Restore default business info, hourly rates, SMS template, and permissions.</p>
+          <button type="button" id="reset-defaults-btn" class="btn btn-danger-soft">Reset Defaults</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="history">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+        <span>History</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="modal-backdrop">
+      <div class="modal-card">
+        <div>
+          <h3 id="modal-title">Confirm Action</h3>
+          <p id="modal-message">Are you sure?</p>
+        </div>
+        <div class="btn-grid-2">
+          <button type="button" id="modal-cancel" class="btn btn-muted">Cancel</button>
+          <button type="button" id="modal-confirm" class="btn btn-danger-soft">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEYS = {
+        ENTRIES: 'sba_entries_v2',
+        SETTINGS: 'sba_settings_v2'
+      };
+
+      var DEFAULT_SETTINGS = {
+        businessName: 'Shree Bappa Agro',
+        upiId: 'shreebappaagro@ybl',
+        payeeName: 'Shree Bappa Agro',
+        rates: {
+          Ploughing: 900,
+          Rotavator: 1100,
+          Harvesting: 1600,
+          Sowing: 850,
+          Spraying: 600,
+          Cultivator: 800
+        },
+        smsTemplate:
+          'Shree Bappa Agro Receipt ({date})\nCustomer: {name}\nWork: {workType}\nTime: {time}\nTotal Amount: Rs.{total}\nPayment: {payment}\nUPI ID: {upiId}\nThank you!',
+        permissions: {
+          sms: true,
+          storage: true,
+          notifications: false,
+          contacts: false,
+          location: false
+        }
+      };
+
+      var PERMISSION_DEFS = [
+        { key: 'sms', title: 'SMS', desc: 'Open SMS app to send billing receipts' },
+        { key: 'storage', title: 'Local Storage / Auto-Backup', desc: 'Save billing entries and settings offline' },
+        { key: 'notifications', title: 'Notifications', desc: 'Alert when new billing entries are saved' },
+        { key: 'contacts', title: 'Contacts', desc: 'Quick customer phone number access' },
+        { key: 'location', title: 'Location', desc: 'Optional farm service location tagging' }
+      ];
+
+      // Start with an empty ledger. Only real customer entries are stored.
+
+      // State
+      var settings = loadSettings();
+      var entries = loadEntries();
+      var selectedPayment = 'Cash';
+      var activeFilter = 'All';
+      var qrVisible = false;
+      var modalCallback = null;
+      var toastTimer = null;
+
+      // Helpers
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadSettings() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+          if (raw) {
+            var p = JSON.parse(raw);
+            return {
+              businessName: p.businessName || DEFAULT_SETTINGS.businessName,
+              upiId: p.upiId !== undefined ? p.upiId : DEFAULT_SETTINGS.upiId,
+              payeeName: p.payeeName || DEFAULT_SETTINGS.payeeName,
+              rates: Object.assign({}, DEFAULT_SETTINGS.rates, p.rates || {}),
+              smsTemplate: p.smsTemplate || DEFAULT_SETTINGS.smsTemplate,
+              permissions: Object.assign({}, DEFAULT_SETTINGS.permissions, p.permissions || {})
+            };
+          }
+        } catch (e) {}
+        return clone(DEFAULT_SETTINGS);
+      }
+
+      function saveSettings() {
+        try {
+          if (settings.permissions.storage) {
+            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+          }
+        } catch (e) {
+          showToast('Unable to save settings locally');
+        }
+      }
+
+      function loadEntries() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEYS.ENTRIES);
+          if (raw === null) {
+            localStorage.setItem(STORAGE_KEYS.ENTRIES, '[]');
+            return [];
+          }
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveEntries() {
+        try {
+          if (settings.permissions.storage) {
+            localStorage.setItem(STORAGE_KEYS.ENTRIES, JSON.stringify(entries));
+          }
+        } catch (e) {
+          showToast('Unable to save entry locally');
+        }
+      }
+
+      function formatCurrency(val) {
+        return '₹' + Math.round(Number(val) || 0).toLocaleString('en-IN');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2300);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-message').textContent = message;
+        modalCallback = onConfirm;
+        document.getElementById('confirm-modal').classList.add('show');
+      }
+
+      function closeConfirm() {
+        modalCallback = null;
+        document.getElementById('confirm-modal').classList.remove('show');
+      }
+
+      function buildUpiUrl(amount) {
+        var upiId = (settings.upiId || '').trim();
+        var pn = (settings.payeeName || settings.businessName || 'Shree Bappa Agro').trim();
+        var am = Math.max(0, Number(amount) || 0).toFixed(2);
+        var tn = (settings.businessName || 'Shree Bappa Agro') + ' Bill';
+        return (
+          'upi://pay?pa=' + encodeURIComponent(upiId) +
+          '&pn=' + encodeURIComponent(pn) +
+          '&am=' + am +
+          '&cu=INR&tn=' + encodeURIComponent(tn)
+        );
+      }
+
+      function buildSmsUrl(entry) {
+        var body = (settings.smsTemplate || DEFAULT_SETTINGS.smsTemplate)
+          .replace(/\{name\}/g, entry.name)
+          .replace(/\{workType\}/g, entry.workType)
+          .replace(/\{time\}/g, entry.hours + 'h ' + entry.minutes + 'm')
+          .replace(/\{total\}/g, Math.round(entry.amount))
+          .replace(/\{payment\}/g, entry.status)
+          .replace(/\{upiId\}/g, (settings.upiId || '').trim() || 'N/A')
+          .replace(/\{date\}/g, entry.date);
+        return 'sms:' + entry.mobile + '?body=' + encodeURIComponent(body);
+      }
+
+      // Do not draw a decorative/fake QR: a payment QR must be standards-compliant.
+      // Offline mode keeps the UPI payment link available through the button below.
+      function drawOfflineQrCanvas() {
+        var canvas = document.getElementById('upi-qr-canvas');
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#f0f9ff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0c4a6e';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('UPI payment link', canvas.width / 2, 78);
+        ctx.font = '12px sans-serif';
+        ctx.fillText('Tap the blue button below', canvas.width / 2, 101);
+        ctx.fillText('to open your UPI app.', canvas.width / 2, 121);
+      }
+
+      // Navigation
+      function switchTab(tab) {
+        ['home', 'history', 'settings'].forEach(function (t) {
+          document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+        });
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+        });
+        if (tab === 'home') {
+          populateWorkDropdown();
+          updateCalculator();
+        } else if (tab === 'history') {
+          renderHistory();
+        } else if (tab === 'settings') {
+          renderSettings();
+        }
+        window.scrollTo(0, 0);
+      }
+
+      // Home tab functions
+      function populateWorkDropdown() {
+        var select = document.getElementById('work-type');
+        var prev = select.value;
+        var keys = Object.keys(settings.rates);
+        select.innerHTML = keys
+          .map(function (k) {
+            return '<option value="' + escapeHtml(k) + '">' + escapeHtml(k) + ' — ₹' + settings.rates[k] + '/hr</option>';
+          })
+          .join('');
+        if (prev && settings.rates[prev] !== undefined) {
+          select.value = prev;
+        }
+      }
+
+      function getCalc() {
+        var workType = document.getElementById('work-type').value;
+        var rate = Number(settings.rates[workType] || 0);
+        var rawH = Math.max(0, parseFloat(document.getElementById('work-hours').value) || 0);
+        var rawM = Math.min(59, Math.max(0, parseInt(document.getElementById('work-minutes').value, 10) || 0));
+        var totalHours = Math.max(0, rawH + rawM / 60);
+        var totalMinutes = Math.round(totalHours * 60);
+        var hours = Math.floor(totalMinutes / 60);
+        var minutes = totalMinutes % 60;
+        var amount = Math.round(totalHours * rate);
+        return { workType: workType, rate: rate, hours: hours, minutes: minutes, totalHours: totalHours, amount: amount };
+      }
+
+      function updateCalculator() {
+        var c = getCalc();
+        document.getElementById('calc-rate').textContent = '₹' + c.rate + ' / hr';
+        document.getElementById('calc-time').textContent = c.hours + 'h ' + c.minutes + 'm (' + c.totalHours.toFixed(2) + ' hrs)';
+        document.getElementById('calc-total').textContent = formatCurrency(c.amount);
+
+        var showPanel = selectedPayment === 'UPI' || qrVisible;
+        var panel = document.getElementById('upi-panel');
+        var toggleBtn = document.getElementById('toggle-qr-btn');
+        panel.classList.toggle('show', showPanel);
+        toggleBtn.textContent = showPanel ? 'Hide Dynamic UPI QR Code' : 'Show Dynamic UPI QR Code';
+
+        if (showPanel) {
+          document.getElementById('upi-panel-amount').textContent = formatCurrency(c.amount);
+          var upiId = (settings.upiId || '').trim();
+          var link = document.getElementById('pay-upi-link');
+          var note = document.getElementById('upi-qr-note');
+          if (!upiId) {
+            note.textContent = 'Please set your real UPI ID in Settings.';
+            link.href = '#';
+            drawOfflineQrCanvas('shree-bappa-agro-no-upi');
+          } else {
+            var url = buildUpiUrl(c.amount);
+            note.textContent = formatCurrency(c.amount) + ' • ' + upiId + ' — verify payment in your UPI app.';
+            link.href = url;
+            drawOfflineQrCanvas(url);
+          }
+        }
+      }
+
+      function setPayment(opt) {
+        selectedPayment = opt;
+        if (opt === 'UPI') qrVisible = true;
+        document.querySelectorAll('.pill-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-payment') === opt);
+        });
+        updateCalculator();
+      }
+
+      function clearForm() {
+        document.getElementById('customer-name').value = '';
+        document.getElementById('customer-mobile').value = '';
+        document.getElementById('work-hours').value = '';
+        document.getElementById('work-minutes').value = '';
+        qrVisible = false;
+        setPayment('Cash');
+      }
+
+      function saveEntry(sendSms) {
+        var name = document.getElementById('customer-name').value.trim();
+        var mobile = document.getElementById('customer-mobile').value.replace(/\D/g, '').trim();
+        var c = getCalc();
+
+        if (!name) {
+          showToast('Please enter customer name');
+          document.getElementById('customer-name').focus();
+          return;
+        }
+        if (mobile.length !== 10) {
+          showToast('Enter a valid 10-digit mobile number');
+          document.getElementById('customer-mobile').focus();
+          return;
+        }
+        if (c.totalHours <= 0) {
+          showToast('Please enter work time (hours or minutes)');
+          document.getElementById('work-hours').focus();
+          return;
+        }
+
+        var entry = {
+          id: 'ent-' + Date.now(),
+          name: name,
+          mobile: mobile,
+          workType: c.workType,
+          rate: c.rate,
+          hours: c.hours,
+          minutes: c.minutes,
+          totalHours: c.totalHours,
+          amount: c.amount,
+          status: selectedPayment,
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+        };
+
+        entries.unshift(entry);
+        saveEntries();
+
+        if (sendSms) {
+          if (settings.permissions.sms) {
+            showToast('Entry saved! Opening SMS app...');
+            var smsUrl = buildSmsUrl(entry);
+            setTimeout(function () {
+              var a = document.createElement('a');
+              a.href = smsUrl;
+              a.click();
+            }, 250);
+          } else {
+            showToast('Entry saved (SMS permission is OFF)');
+          }
+        } else {
+          showToast('Entry saved successfully');
+        }
+
+        clearForm();
+      }
+
+      function printReceipt(entry) {
+        var w = window.open('', '_blank');
+        if (!w) { showToast('Allow pop-ups to print the receipt'); return; }
+        var html = '<!doctype html><html><head><meta charset="utf-8"><title>Receipt</title>' +
+          '<style>body{font:15px Arial,sans-serif;padding:24px;color:#17202a}h2{color:#166534}hr{border:0;border-top:1px solid #ddd;margin:16px 0}.line{display:flex;justify-content:space-between;margin:12px 0}.total{font-size:22px;font-weight:bold}</style></head><body>' +
+          '<h2>' + escapeHtml(settings.businessName) + '</h2><p>Farm Services Payment Receipt</p><hr>' +
+          '<div class="line"><span>Date</span><b>' + escapeHtml(entry.date) + '</b></div>' +
+          '<div class="line"><span>Customer</span><b>' + escapeHtml(entry.name) + '</b></div>' +
+          '<div class="line"><span>Mobile</span><b>' + escapeHtml(entry.mobile) + '</b></div>' +
+          '<div class="line"><span>Work</span><b>' + escapeHtml(entry.workType) + '</b></div>' +
+          '<div class="line"><span>Time</span><b>' + entry.hours + 'h ' + entry.minutes + 'm</b></div>' +
+          '<div class="line"><span>Rate</span><b>' + formatCurrency(entry.rate) + '/hr</b></div><hr>' +
+          '<div class="line total"><span>Total</span><b>' + formatCurrency(entry.amount) + '</b></div>' +
+          '<div class="line"><span>Payment</span><b>' + escapeHtml(entry.status) + '</b></div>' +
+          '<hr><p>Thank you for your business.</p><script>window.onload=function(){window.print();};<\/script>  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./service-worker.js').catch(function (err) {
+          console.warn('Offline support registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body></html>';
+        w.document.open(); w.document.write(html); w.document.close();
+      }
+
+      // History tab functions
+      function renderHistory() {
+        var total = 0;
+        var paid = 0;
+        var pending = 0;
+        entries.forEach(function (e) {
+          var amt = Number(e.amount) || 0;
+          total += amt;
+          if (e.status === 'Pending') pending += amt;
+          else paid += amt;
+        });
+
+        document.getElementById('stat-total').textContent = formatCurrency(total);
+        document.getElementById('stat-paid').textContent = formatCurrency(paid);
+        document.getElementById('stat-pending').textContent = formatCurrency(pending);
+
+        var q = document.getElementById('history-search').value.trim().toLowerCase();
+        var filtered = entries.filter(function (e) {
+          var matchStatus = activeFilter === 'All' || e.status === activeFilter;
+          var matchQuery =
+            !q ||
+            e.name.toLowerCase().indexOf(q) !== -1 ||
+            e.mobile.indexOf(q) !== -1 ||
+            e.workType.toLowerCase().indexOf(q) !== -1;
+          return matchStatus && matchQuery;
+        });
+
+        var container = document.getElementById('history-list');
+        if (filtered.length === 0) {
+          container.innerHTML =
+            '<div class="card" style="text-align:center; padding:28px 16px;">' +
+            '<p style="margin:0; font-size:13px; font-weight:800; color:#334155;">No entries found</p>' +
+            '<p class="helper-text" style="margin-top:4px;">Add a new entry from Home or clear your filter.</p>' +
+            '</div>';
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map(function (e) {
+            var badgeClass =
+              e.status === 'Pending' ? 'badge-pending' : e.status === 'UPI' ? 'badge-upi' : 'badge-cash';
+            return (
+              '<div class="entry-card">' +
+              '<div class="entry-top">' +
+              '<div>' +
+              '<p class="entry-name">' + escapeHtml(e.name) + '</p>' +
+              '<p class="entry-meta">+91 ' + escapeHtml(e.mobile) + ' • ' + escapeHtml(e.date) + '</p>' +
+              '</div>' +
+              '<span class="badge ' + badgeClass + '">' + escapeHtml(e.status) + '</span>' +
+              '</div>' +
+              '<div class="entry-body">' +
+              '<div>' +
+              '<p class="entry-work">' + escapeHtml(e.workType) + '</p>' +
+              '<p class="entry-calc">' + e.hours + 'h ' + e.minutes + 'm × ₹' + e.rate + '/hr</p>' +
+              '</div>' +
+              '<p class="entry-amount">' + formatCurrency(e.amount) + '</p>' +
+              '</div>' +
+              '<div class="entry-actions">' +
+              (e.status === 'Pending'
+                ? '<button type="button" class="btn btn-primary btn-sm" data-action="pay-cash" data-id="' + e.id + '">Mark Paid (Cash)</button>' +
+                  '<button type="button" class="btn btn-sky btn-sm" data-action="pay-upi" data-id="' + e.id + '">Mark Paid (UPI)</button>'
+                : '') +
+              '<button type="button" class="btn btn-soft btn-sm" data-action="sms" data-id="' + e.id + '">Send SMS</button>' +
+              '<button type="button" class="btn btn-sky-soft btn-sm" data-action="receipt" data-id="' + e.id + '">Print / PDF</button>' +
+              '<button type="button" class="btn btn-danger-soft btn-sm" data-action="delete" data-id="' + e.id + '">Delete</button>' +
+              '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      // Settings tab functions
+      function renderSettings() {
+        document.getElementById('header-business-name').textContent = settings.businessName;
+        document.getElementById('setting-business-name').value = settings.businessName;
+        document.getElementById('setting-upi-id').value = settings.upiId;
+        document.getElementById('setting-payee-name').value = settings.payeeName;
+        document.getElementById('sms-template').value = settings.smsTemplate;
+
+        var ratesEl = document.getElementById('rates-list');
+        ratesEl.innerHTML = Object.keys(settings.rates)
+          .map(function (w) {
+            return (
+              '<div class="rate-row">' +
+              '<span class="rate-name">' + escapeHtml(w) + '</span>' +
+              '<input type="number" min="0" inputmode="numeric" data-rate-key="' + escapeHtml(w) + '" value="' + settings.rates[w] + '" />' +
+              '<button type="button" class="btn btn-danger-soft btn-sm" data-remove-work="' + escapeHtml(w) + '">Remove</button>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        var permEl = document.getElementById('permissions-list');
+        permEl.innerHTML = PERMISSION_DEFS.map(function (p) {
+          var isOn = !!settings.permissions[p.key];
+          return (
+            '<div class="perm-row">' +
+            '<div class="perm-info">' +
+            '<h4>' + escapeHtml(p.title) +
+            ' <span class="perm-badge ' + (isOn ? 'perm-on' : 'perm-off') + '">' + (isOn ? 'Allowed' : 'Disabled') + '</span>' +
+            '</h4>' +
+            '<p>' + escapeHtml(p.desc) + '</p>' +
+            '</div>' +
+            '<label class="switch">' +
+            '<input type="checkbox" data-perm-key="' + p.key + '"' + (isOn ? ' checked' : '') + ' />' +
+            '<span class="slider"></span>' +
+            '</label>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Wire events
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      document.querySelectorAll('.pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setPayment(btn.getAttribute('data-payment'));
+        });
+      });
+
+      document.getElementById('toggle-qr-btn').addEventListener('click', function () {
+        qrVisible = !qrVisible;
+        if (!qrVisible && selectedPayment === 'UPI') {
+          qrVisible = false;
+        }
+        updateCalculator();
+      });
+
+      ['work-type', 'work-hours', 'work-minutes'].forEach(function (id) {
+        var el = document.getElementById(id);
+        el.addEventListener('input', updateCalculator);
+        el.addEventListener('change', updateCalculator);
+      });
+
+      document.getElementById('save-send-btn').addEventListener('click', function () {
+        saveEntry(true);
+      });
+      document.getElementById('save-only-btn').addEventListener('click', function () {
+        saveEntry(false);
+      });
+      document.getElementById('clear-btn').addEventListener('click', function () {
+        clearForm();
+        showToast('Form cleared');
+      });
+
+      document.getElementById('history-search').addEventListener('input', renderHistory);
+
+      document.getElementById('history-filters').addEventListener('click', function (ev) {
+        var chip = ev.target.closest('.chip');
+        if (!chip) return;
+        activeFilter = chip.getAttribute('data-filter');
+        document.querySelectorAll('.chip').forEach(function (c) {
+          c.classList.toggle('active', c === chip);
+        });
+        renderHistory();
+      });
+
+      document.getElementById('history-list').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var id = btn.getAttribute('data-id');
+        var entry = entries.find(function (e) { return e.id === id; });
+        if (!entry) return;
+
+        if (action === 'pay-cash') {
+          entry.status = 'Cash';
+          saveEntries();
+          renderHistory();
+          showToast('Marked as Paid (Cash)');
+        } else if (action === 'pay-upi') {
+          entry.status = 'UPI';
+          saveEntries();
+          renderHistory();
+          showToast('Marked as Paid (UPI)');
+        } else if (action === 'receipt') {
+          printReceipt(entry);
+        } else if (action === 'sms') {
+          if (!settings.permissions.sms) {
+            showToast('Enable SMS permission in Settings first');
+            return;
+          }
+          showToast('Opening SMS app...');
+          var a = document.createElement('a');
+          a.href = buildSmsUrl(entry);
+          a.click();
+        } else if (action === 'delete') {
+          openConfirm('Delete Entry', 'Remove this billing record permanently?', function () {
+            entries = entries.filter(function (x) { return x.id !== id; });
+            saveEntries();
+            renderHistory();
+            showToast('Entry deleted');
+          });
+        }
+      });
+
+      document.getElementById('save-business-btn').addEventListener('click', function () {
+        settings.businessName = document.getElementById('setting-business-name').value.trim() || 'Shree Bappa Agro';
+        settings.upiId = document.getElementById('setting-upi-id').value.trim();
+        settings.payeeName = document.getElementById('setting-payee-name').value.trim() || settings.businessName;
+        saveSettings();
+        document.getElementById('header-business-name').textContent = settings.businessName;
+        updateCalculator();
+        showToast('Business & UPI settings saved');
+      });
+
+      document.getElementById('add-work-btn').addEventListener('click', function () {
+        var name = document.getElementById('new-work-name').value.trim();
+        var rate = Math.max(0, Number(document.getElementById('new-work-rate').value) || 0);
+        if (!name) {
+          showToast('Enter a work type name');
+          return;
+        }
+        settings.rates[name] = rate;
+        document.getElementById('new-work-name').value = '';
+        document.getElementById('new-work-rate').value = '';
+        saveSettings();
+        populateWorkDropdown();
+        renderSettings();
+        showToast('Added ' + name);
+      });
+
+      document.getElementById('rates-list').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-remove-work]');
+        if (!btn) return;
+        var key = btn.getAttribute('data-remove-work');
+        if (Object.keys(settings.rates).length <= 1) {
+          showToast('At least one work type is required');
+          return;
+        }
+        delete settings.rates[key];
+        saveSettings();
+        populateWorkDropdown();
+        renderSettings();
+        showToast('Removed ' + key);
+      });
+
+      document.getElementById('save-rates-btn').addEventListener('click', function () {
+        document.querySelectorAll('input[data-rate-key]').forEach(function (inp) {
+          var key = inp.getAttribute('data-rate-key');
+          settings.rates[key] = Math.max(0, Number(inp.value) || 0);
+        });
+        saveSettings();
+        populateWorkDropdown();
+        updateCalculator();
+        showToast('Hourly rates saved');
+      });
+
+      document.getElementById('save-template-btn').addEventListener('click', function () {
+        var tpl = document.getElementById('sms-template').value.trim();
+        settings.smsTemplate = tpl || DEFAULT_SETTINGS.smsTemplate;
+        saveSettings();
+        showToast('SMS template saved');
+      });
+
+      document.getElementById('permissions-list').addEventListener('change', function (ev) {
+        var inp = ev.target.closest('input[data-perm-key]');
+        if (!inp) return;
+        var key = inp.getAttribute('data-perm-key');
+        settings.permissions[key] = inp.checked;
+        saveSettings();
+        renderSettings();
+        showToast(key.toUpperCase() + (inp.checked ? ' allowed' : ' disabled'));
+      });
+
+      document.getElementById('reset-defaults-btn').addEventListener('click', function () {
+        openConfirm('Reset Defaults', 'Restore default settings, work rates, SMS template, and permissions?', function () {
+          settings = clone(DEFAULT_SETTINGS);
+          try {
+            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+          } catch (e) {}
+          populateWorkDropdown();
+          updateCalculator();
+          renderSettings();
+          showToast('Defaults restored');
+        });
+      });
+
+      document.getElementById('modal-cancel').addEventListener('click', closeConfirm);
+      document.getElementById('modal-confirm').addEventListener('click', function () {
+        var fn = modalCallback;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+
+      // Init
+      document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      populateWorkDropdown();
+      updateCalculator();
+      renderHistory();
+      renderSettings();
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./service-worker.js').catch(function (err) {
+          console.warn('Offline support registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
